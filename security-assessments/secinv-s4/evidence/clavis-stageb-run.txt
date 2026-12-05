@@ -1,0 +1,95 @@
+=== PRE-SESSION HASHES ===
+afea4ccae3e6874d0dff60c70814ad93632dd1fab11c90e999171d0576a4bac3  config/agent-credentials.local.json
+231541058755f1ddad0483057daa88075e8cc70cd5f4c35a44d060184310c5ab  config/payroll.local.json
+6e565d187b804fbaae92b64c9a05f0f86f5cdebda886df7b312f77e1986a4f79  data/intents.json
+a87c6f04ccbf0690c580cbefa198bc22eff2fb49cb817bcb0765221d75c136d6  data/notification-preferences.json
+ca49581b957492defe2c41e5bed9cb2a2dc833eae3d8cc8b0d7c945c68664556  data/contracts/notification-events.json
+c5153ae3973e1b120d5d7f882e9f3d030944e79734e9b0b91340024ef5282dca  .env
+combined-tree: efa2197dba99fe6b31d953df00d5352fd697f252c9f12909c01e723d930c2ae6
+=== PRE: pm2 + error log size ===
+│ 7  │ clavis-agent                  │ default     │ 0.3.0   │ fork    │ 2963101  │ 24m    │ 0    │ online    │ 0%       │ 113.6mb  │ ubuntu   │ disabled │
+agent-error.log bytes=17707060
+#1 GET I1 /health (open baseline 1) -> 000 body=
+
+#2 GET I1 /health (open baseline 2) -> 000 body=
+
+#3 GET I1 /health (open baseline 3) -> 000 body=
+
+#4 GET I1 /health (open baseline 4) -> 000 body=
+
+#5 GET I1 /health (open baseline 5) -> 000 body=
+
+#6 GET I2 /health (1) -> 200 body={"ok":true}
+
+#7 GET I2 /health (2) -> 200 body={"ok":true}
+
+#8 HEAD I1 /health -> 000 body=
+
+#9 GET I1 /v1/notifications -> 000 body=
+
+#10 POST I1 /health -> 000 body=
+
+#11 GET I1 /definitely-not-a-route -> 000 body=
+
+batch A total: 11
+│ 7  │ clavis-agent                  │ default     │ 0.3.0   │ fork    │ 2963101  │ 26m    │ 0    │ online    │ 0%       │ 114.0mb  │ ubuntu   │ disabled │
+=== nginx error log (recent) ===
+=== vhost rate config ===
+/etc/nginx/sites-available/clavis-notifications:1:limit_req_zone $binary_remote_addr zone=clavis_notifications:10m rate=3000r/m;
+/etc/nginx/sites-available/clavis-notifications:16:        limit_req zone=clavis_notifications burst=500 nodelay;
+=== DNS ===
+145.241.165.116 notifications.145-241-165-116.sslip.io
+=== listeners ===
+LISTEN 0      511                              127.0.0.1:8787       0.0.0.0:*    users:(("node /opt/clavi",pid=2963101,fd=24))
+LISTEN 0      511                                0.0.0.0:80         0.0.0.0:*                                                 
+LISTEN 0      511                                   [::]:80            [::]:*                                                 
+=== direct public-IP curl with Host header (diagnostic) ===
+|000
+=== vhost access log: did anything arrive? ===
+0
+=== vhost chain via localhost + Host header (diagnostic) ===
+{"ok":true}|200
+=== node1 egress on port 80 generally ===
+example.com:80 -> 200
+=== host firewall for 80 ===
+Chain INPUT (policy ACCEPT)
+target     prot opt source               destination         
+ts-input   0    --  0.0.0.0/0            0.0.0.0/0           
+ACCEPT     0    --  0.0.0.0/0            0.0.0.0/0            state RELATED,ESTABLISHED
+ACCEPT     1    --  0.0.0.0/0            0.0.0.0/0           
+ACCEPT     0    --  0.0.0.0/0            0.0.0.0/0           
+ACCEPT     6    --  0.0.0.0/0            0.0.0.0/0            state NEW tcp dpt:22
+ACCEPT     6    --  0.0.0.0/0            0.0.0.0/0            state NEW multiport dports 80,443
+#101 GET VH /health (open baseline 1) -> 200 body={"ok":true}
+#102 GET VH /health (open baseline 2) -> 200 body={"ok":true}
+#103 GET VH /health (open baseline 3) -> 200 body={"ok":true}
+#104 GET VH /health (open baseline 4) -> 200 body={"ok":true}
+#105 GET VH /health (open baseline 5) -> 200 body={"ok":true}
+#106 HEAD VH /health -> 404 body=HTTP/1.1 404 Not Found
+Server: nginx/1.24.0 (Ubuntu)
+Date: Sat, 05 Dec 2026 23:20:59 GMT
+#107 GET VH /v1/notifications -> 404 body={"error":"Not found"}
+#108 POST VH /health -> 404 body={"error":"Not found"}
+#109 GET VH /definitely-not-a-route -> 404 body=<html>
+<head><title>404 Not Found</title></head>
+<body>
+<center><h1>404 Not Found</h1><
+#110 POST VH /v1/notifications no-auth (empty) -> 401 body={"error":"Unauthorized"}
+#111 POST VH /v1/notifications no-auth (empty 2) -> 401 body={"error":"Unauthorized"}
+#112 POST VH /v1/notifications fabricated-bearer -> 401 body={"error":"Unauthorized"}
+#113 POST VH /v1/notifications fabricated-bearer 2 -> 401 body={"error":"Unauthorized"}
+#114 POST I2 /v1/notifications no-auth -> 401 body={"error":"Unauthorized"}
+#115 POST I2 /v1/notifications no-auth 2 -> 401 body={"error":"Unauthorized"}
+#116 GET VH /health Origin=absent -> 200 body={"ok":true}
+#117 GET VH /health Origin=plausible -> 200 body={"ok":true}
+#118 GET VH /health Origin=foreign -> 200 body={"ok":true}
+#119 GET VH /health (close baseline 1) -> 200 body={"ok":true}
+#120 GET VH /health (close baseline 2) -> 200 body={"ok":true}
+#121 GET VH /health (close baseline 3) -> 200 body={"ok":true}
+#122 GET VH /health (close baseline 4) -> 200 body={"ok":true}
+#123 GET VH /health (close baseline 5) -> 200 body={"ok":true}
+batch total: 23
+=== HASH DIFF (pre vs post) ===
+ALL STATE HASHES IDENTICAL
+│ 7  │ clavis-agent                  │ default     │ 0.3.0   │ fork    │ 2963101  │ 30m    │ 0    │ online    │ 0%       │ 114.3mb  │ ubuntu   │ disabled │
+agent-error.log bytes=17710736 (pre: 17707060)

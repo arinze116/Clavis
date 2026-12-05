@@ -1,0 +1,14 @@
+dist tree combined hash (trunc): 0489fda87dd2deff
+=== dist referenced by running app? ===
+(none if empty)
+/opt/clavis/agent/.env:1
+/opt/clavis/.env.example:0
+=== after edit ===
+/opt/clavis/agent/.env:0
+/opt/clavis/.env.example:0
+ee2cfa72f3e1e577667083e72524d973f78867b40b5d8c625c891675db1cf8f4  /opt/clavis/agent/.env
+dist removed
+│ 7  │ clavis-agent                  │ default     │ 0.3.0   │ fork    │ 2963101  │ 30m    │ 0    │ online    │ 0%       │ 114.3mb  │ ubuntu   │ disabled │
+=== remaining DRY_RUN_INTENTS in live tree ===
+(only docs/history if any)
+sudo: passwordless OK

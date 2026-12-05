@@ -1,0 +1,87 @@
+=== nginx references ===
+/etc/nginx/sites-available/clavis-notifications:11:        proxy_pass http://127.0.0.1:8787/health;
+/etc/nginx/sites-available/clavis-notifications:17:        proxy_pass http://127.0.0.1:8787/v1/notifications;
+=== project dirs on the box ===
+ARTEX-official-0.3.15.zip
+Desktop
+Documents
+Downloads
+Music
+Pictures
+Public
+Templates
+Videos
+agent-reports
+ai-vault
+apps
+artex-evidence-2026-12-05
+artex-lab
+audit-20261127.log
+audit.sh
+backups
+clavis-f1-snapshot-2026-12-05
+clavis-vps-deploy.local-backup.20261105T111526Z
+codex-agent
+clavis
+containerd
+pactra
+skills
+telegram-mcp-connector
+transly
+unified-monitoring-agent
+/etc/nginx/sites-available/clavis-notifications:11:        proxy_pass http://127.0.0.1:8787/health;
+/etc/nginx/sites-available/clavis-notifications:17:        proxy_pass http://127.0.0.1:8787/v1/notifications;
+---sites---
+clavis-notifications
+default
+docsworn-worker
+marketwire
+telegram-mcp
+---home clavis dir---
+Downloader-bot
+Downloader-bot-git
+=== frontend notifications client: auth handling ===
+51:export type AgentAuthorizationAction =
+59:export interface SignedAgentAuthorization {
+159:export async function signAgentAuthorization(options: {
+162:  action: AgentAuthorizationAction;
+164:}): Promise<SignedAgentAuthorization> {
+254:  const authorization = await signAgentAuthorization({ ...options, action, payload });
+282:  const authorization = await signAgentAuthorization({ ...options, action, payload });
+352:  const authorization = await signAgentAuthorization({ ...options, action, payload });
+/opt/clavis/frontend/src/data/securityEvidence.generated.ts
+/opt/clavis/frontend/src/data/guideContent.tsx
+/opt/clavis/frontend/src/App.tsx
+/opt/clavis/frontend/src/utils/notifications.ts
+=== callers of /v1/notifications in bounded dirs ===
+/opt/clavis/agent/dist/notification-api.js
+/opt/clavis/agent/src/notification-api.ts
+/opt/clavis/frontend/api/notifications.ts
+/opt/clavis/scripts/vps-notifications.sh
+(end)
+=== frontend/api/notifications.ts: env vars + mechanism ===
+51:  const apiKey = process.env.CLAVIS_AGENT_API_KEY?.trim();
+78:  const configuredUrl = process.env.CLAVIS_AGENT_API_URL?.trim();
+94:  const upstream = await fetch(upstreamTarget, {
+97:      authorization: `Bearer ${apiKey}`,
+112:  const host = process.env.CLAVIS_AGENT_SSH_HOST?.trim();
+113:  const username = process.env.CLAVIS_AGENT_SSH_USER?.trim();
+114:  const privateKey = process.env.CLAVIS_AGENT_SSH_PRIVATE_KEY?.replaceAll("\\n", "\n").trim();
+115:  const hostKeySha256 = process.env.CLAVIS_AGENT_SSH_HOST_KEY_SHA256?.trim().toLowerCase();
+116:  const configuredPort = Number(process.env.CLAVIS_AGENT_SSH_PORT ?? "22");
+185:              `Authorization: Bearer ${apiKey}`,
+=== scripts/vps-notifications.sh: key sourcing ===
+=== is the script referenced by cron/systemd/pm2? ===
+(end)
+=== vps-notifications.sh structure (values redacted) ===
+1:#!/usr/bin/env bash
+44:        proxy_pass http://127.0.0.1:$API_PORT/health;
+50:        proxy_pass http://127.0.0.1:$API_PORT/v1/notifications;
+51:        proxy_http_version 1.1;
+69:echo "Notification API ready at https://$DOMAIN/v1/notifications"
+=== CLAVIS_AGENT_API_KEY copies in the tree (paths only) ===
+/opt/clavis/frontend/api/notifications.ts
+/opt/clavis/.env.example
+=== frontend env files present? ===
+vercel.json
+(end)

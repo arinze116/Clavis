@@ -1,0 +1,163 @@
+pre-F4 dump snapshot saved
+uid=984(clavis) gid=976(clavis) groups=976(clavis)
+host metrics | cpu: 9.8% | ram usage: 38.2% | enp0s6: ⇓ 4kb/s ⇑ 3kb/s | disk: ⇓ 43kb/s ⇑ 47kb/s / 86.76%
+chown done
+/opt/clavis/agent/.env owner=clavis:clavis mode=600
+/opt/clavis/agent/config/agent-credentials.local.json owner=clavis:clavis mode=600
+/var/log/clavis/agent.log owner=clavis:clavis mode=640
+drwxr-xr-x 14 clavis clavis 4096 Dec  6 00:21 /opt/clavis
+drwxr-xr-x  2 clavis clavis 4096 Nov  3 05:40 /var/log/clavis
+bash: line 1: /var/log/clavis/agent.log: Permission denied
+[PM2] Spawning PM2 daemon with pm2_home=/home/clavis/.pm2
+[PM2] Spawning PM2 daemon with pm2_home=/home/clavis/.pm2
+=== process owner + status (as clavis) ===
+[PM2] Spawning PM2 daemon with pm2_home=/home/clavis/.pm2
+[PM2] Spawning PM2 daemon with pm2_home=/home/clavis/.pm2
+pid=
+error: list of process IDs must follow -p
+
+Usage:
+ ps [options]
+
+ Try 'ps --help <simple|list|output|threads|misc|all>'
+  or 'ps --help <s|l|o|t|m|a>'
+ for additional help text.
+
+For more details see ps(1).
+=== env names: foreign check ===
+bash: line 1: /proc//environ: No such file or directory
+0
+bash: line 1: /proc//environ: No such file or directory
+(no foreign names if empty)
+=== startup log ===
+tail: invalid number of lines: ‘+’
+=== clavis pm2 list ===
+[PM2] Spawning PM2 daemon with pm2_home=/home/clavis/.pm2
+[PM2] Spawning PM2 daemon with pm2_home=/home/clavis/.pm2
+=== listener on 8787 ===
+=== latest agent log lines ===
+"event":"payroll.plan_missing"
+"event":"scheduler.cycle_complete"
+"event":"agent.shutdown_requested"
+"event":"telegram_link_poller.stopped"
+=== ubuntu pm2 (old entry state) ===
+│ 7  │ clavis-agent                  │ default     │ 0.3.0   │ fork    │ 0        │ 0      │ 0    │ stopped   │ 0%       │ 0b       │ ubuntu   │ disabled │
+spawn /usr/bin/node EACCES
+spawn /usr/bin/node EACCES
+[PM2] Spawning PM2 daemon with pm2_home=/home/clavis/.pm2
+spawn /usr/bin/node EACCES
+spawn /usr/bin/node EACCES
+spawn /usr/bin/node EACCES
+-rwxr-xr-x 1 root root 122293360 Oct 20 20:54 /usr/bin/node
+/usr/bin/node
+drwxr-xr-x 13 root root  4096 Nov 27 15:27 /usr
+drwxr-xr-x  2 root root 69632 Dec  3 14:42 /usr/bin
+v22.23.4
+f: /usr/bin/node
+drwxr-xr-x root root /
+drwxr-xr-x root root usr
+drwxr-xr-x root root bin
+-rwxr-xr-x root root node
+=== app error log tail ===
+2026-12-06T00:21:34: {"timestamp":"2026-12-05T23:21:34.949Z","level":"warn","event":"payroll.plan_missing","contractId":"e2e-20261103.clavis.testnet"}
+2026-12-06T00:21:34: {"timestamp":"2026-12-05T23:21:34.949Z","level":"warn","event":"payroll.plan_missing","contractId":"clavis.clavis.testnet"}
+2026-12-06T00:21:34: {"timestamp":"2026-12-05T23:21:34.950Z","level":"warn","event":"payroll.plan_missing","contractId":"clavis-v02-e2e-20261110.clavis.testnet"
+module.exports = {
+  apps: [
+    {
+      name: "clavis-agent",
+      script: "agent/src/index.ts",
+      interpreter: "node",
+      interpreter_args: "--import tsx",
+      cwd: "/opt/clavis",
+      env_file: "agent/.env",
+      env: {
+        NODE_ENV: "production",
+        DOTENV_CONFIG_PATH: "/opt/clavis/agent/.env",
+        DOTENV_CONFIG_OVERRIDE: "true",
+      },
+      restart_delay: 5000,
+      max_restarts: 10,
+      min_uptime: "10s",
+      max_memory_restart: "300M",
+      autorestart: true,
+      watch: false,
+      log_file: "/var/log/clavis/agent.log",
+      error_file: "/var/log/clavis/agent-error.log",
+      time: true,
+    },
+  ],
+};
+=== manual run as clavis (6s) ===
+{"timestamp":"2026-12-05T23:24:43.013Z","level":"info","event":"notification_api.started","host":"127.0.0.1","port":8787}
+{"timestamp":"2026-12-05T23:24:43.013Z","level":"info","event":"telegram_link_poller.started"}
+{"timestamp":"2026-12-05T23:24:43.014Z","level":"info","event":"agent.started","network":"testnet","factoryContractId":"factory.clavis.testnet","pollIntervalMs":60000,"notificationEventPollIntervalMs":10000,"notificationApiEnabled":true}
+{"timestamp":"2026-12-05T23:24:43.060Z","level":"info","event":"factory.contracts_loaded","contracts":4}
+[PM2] Spawning PM2 daemon with pm2_home=/home/clavis/.pm2
+daemon primed
+spawn /usr/bin/node EACCES
+spawn /usr/bin/node EACCES
+spawn /usr/bin/node EACCES
+module.exports = {
+  apps: [
+    {
+      name: "clavis-agent",
+      script: "agent/src/index.ts",
+      interpreter: "node",
+      interpreter_args: "--import tsx",
+      cwd: "/opt/clavis",
+      env_file: "agent/.env",
+      env: {
+        NODE_ENV: "production",
+        DOTENV_CONFIG_PATH: "/opt/clavis/agent/.env",
+        DOTENV_CONFIG_OVERRIDE: "true",
+      },
+      restart_delay: 5000,
+      max_restarts: 10,
+      min_uptime: "10s",
+      max_memory_restart: "300M",
+      autorestart: true,
+      watch: false,
+      log_file: "/var/log/clavis/agent.log",
+      error_file: "/var/log/clavis/agent-error.log",
+      time: true,
+    },
+  ],
+};
+=== trivial app test as clavis ===
+spawn /usr/bin/node EACCES
+spawn /usr/bin/node EACCES
+[PM2] Spawning PM2 daemon with pm2_home=/home/clavis/.pm2
+│ 0  │ clavis-agent    │ default     │ 0.3.0   │ fork    │ 3075887  │ 0s     │ 0    │ online    │ 0%       │ 35.1mb   │ clavis   │ disabled │
+└────┴─────────────────┴─────────────┴─────────┴─────────┴──────────┴────────┴──────┴───────────┴──────────┴──────────┴──────────┴──────────┘
+│ 0  │ clavis-agent    │ default     │ 0.3.0   │ fork    │ 3075887  │ 12s    │ 0    │ online    │ 0%       │ 109.0mb  │ clavis   │ disabled │
+LISTEN 0      511                              127.0.0.1:8787       0.0.0.0:*          
+[PM2] Successfully saved in /home/clavis/.pm2/dump.pm2
+=== env names of clavis process (count + foreign check) ===
+0
+(clean if empty)
+=== startup events ===
+rm: cannot remove '/home/clavis/hello.js': Permission denied
+bash: line 1: /proc/3075887/environ: Permission denied
+"event":"agent.started"
+"network":"testnet"
+"event":"agent.contract_connected"
+"keyMode":"restricted"
+=== ubuntu pm2 cleanup ===
+host metrics | cpu: 13% | ram usage: 38.7% | enp0s6: ⇓ 3kb/s ⇑ 3kb/s | disk: ⇓ 24kb/s ⇑ 60kb/s / 86.76%
+[PM2] Successfully saved in /home/ubuntu/.pm2/dump.pm2
+0
+=== logrotate config ===
+rotating pattern: /var/log/clavis/agent.log /var/log/clavis/agent-error.log  weekly (8 rotations)
+considering log /var/log/clavis/agent.log
+  log needs rotating
+considering log /var/log/clavis/agent-error.log
+bash: line 1: /proc/3075887/environ: Permission denied
+env names: 0
+(clean if empty)
+│ 0  │ clavis-agent    │ default     │ 0.3.0   │ fork    │ 3075887  │ 44s    │ 0    │ online    │ 0%       │ 110.7mb  │ clavis   │ disabled │
+"event":"agent.contract_connected"
+"event":"scheduler.cycle_complete"
+env names: 55
+(clean if empty)
+DOTENV_CONFIG_PATH HOME NODE_ENV PATH 
