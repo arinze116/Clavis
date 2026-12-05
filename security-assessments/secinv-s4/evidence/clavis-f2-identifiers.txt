@@ -1,0 +1,10 @@
+== /opt/clavis/agent/.env.backup.20261103T093300Z
+NEAR_ACCOUNT_ID=clavis-agent.testnet
+SETTLEMENT_ACCOUNT_ID=clavis-agent.testnet
+OWNER_ID=clavis.testnet
+== /opt/clavis/agent/.env.backup.20261105T025552Z
+NEAR_ACCOUNT_ID=clavis-agent.testnet
+SETTLEMENT_ACCOUNT_ID=clavis-agent.testnet
+OWNER_ID=clavis.testnet
+== /opt/clavis/agent/.env
+OWNER_ID=clavis.testnet

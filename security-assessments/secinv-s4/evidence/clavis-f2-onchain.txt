@@ -1,0 +1,17 @@
+keys on clavis-agent.testnet: 1
+ FUNCTIONCALL ed25519:81AQB11346ZFw1bfcBX62AvBUcxHj6akGQ3BpakJSvCY receiver: clavis.testnet methods: ['request_payment'] allowance: 243693757323363700000000 nonce 275829201000028
+block_height: 280814477
+nearblocks key records: 0
+height 278250000 time 2026-11-18T13:57:25 Z
+<string>:6: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+height 278100000 time 2026-11-17T13:25:51 Z
+<string>:6: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+== height 276330000
+ time: 2026-11-05T10:37:17+00:00
+ keys: 2
+   FUNCTIONCALL->clavis.testnet['request_payment'] ed25519:81AQB11346ZFw1bfcBX62AvBUcxHj6akGQ3BpakJSvCY nonce 275829201000004
+   FULLACCESS ed25519:96cd82bdDewb3B2UizbXcpDhSJNkChL6fkvzXnNJBG6H nonce 275806312000026
+== height 277200000
+ time: 2026-11-11T09:59:49+00:00
+ keys: 1
+   FUNCTIONCALL->clavis.testnet['request_payment'] ed25519:81AQB11346ZFw1bfcBX62AvBUcxHj6akGQ3BpakJSvCY nonce 275829201000018
