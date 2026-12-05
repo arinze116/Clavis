@@ -1,0 +1,6 @@
+/opt/clavis/agent/.env.backup.20261103T093300Z | owner=ubuntu:ubuntu | mode=600 | size=1782 | mtime=2026-11-03 10:33:00.157748444 +0100
+/opt/clavis/agent/.env.backup.20261105T025552Z | owner=ubuntu:ubuntu | mode=600 | size=2364 | mtime=2026-11-03 10:33:00.194641703 +0100
+/opt/clavis/agent/.env | owner=ubuntu:ubuntu | mode=600 | size=2117 | mtime=2026-11-12 16:58:49.923165841 +0100
+/opt/clavis/agent/dist
+dist mtime=2026-11-06 14:13:38.325252265 +0100
+57

@@ -1,0 +1,22 @@
+=== logrotate for clavis ===
+alternatives
+apport
+apt
+bootlog
+btmp
+certbot
+cloud-init
+cups-daemon
+dpkg
+hackathon-radar
+(end)
+=== NOTIFICATION_API_KEY references (code/config, excl node_modules) ===
+/opt/clavis/agent/dist/config.js
+/opt/clavis/agent/src/config.ts
+=== any VITE_ variant of the key? ===
+/opt/clavis/.env.example:84:VITE_NOTIFICATION_API_URL
+=== frontend env usage of notification api ===
+/opt/clavis/frontend/src/vite-env.d.ts:11:  readonly VITE_NOTIFICATION_API_URL?: string;
+/opt/clavis/frontend/src/utils/notifications.ts:9:const DEFAULT_NOTIFICATION_API = "/api/notifications";
+/opt/clavis/frontend/src/utils/notifications.ts:86:  return import.meta.env.VITE_NOTIFICATION_API_URL?.trim() || DEFAULT_NOTIFICATION_API;
+(end)

@@ -1,0 +1,72 @@
+# SECINV-S4-REMEDIATION-PLAN.md — Clavis Agent Stage A Findings
+
+Planning only, produced 2026-12-05 under the user's remediation-planning directive. **Nothing in this plan has been implemented.** No files changed, no credentials rotated, no permissions altered, no service restarted. Each item states whether separate user approval is required — in every case here, it is, because each touches production.
+
+## F1 — Inherited process environment (Moderate)
+
+**Root cause.** The agent was launched into PM2 from an interactive agent shell. PM2 preserves the launching shell's environment for the process; the curated definition in `ecosystem.config.cjs` (env_file `agent/.env` + NODE_ENV, DOTENV_CONFIG_PATH, DOTENV_CONFIG_OVERRIDE) was therefore *added to*, not substituted for, that shell's environment.
+**Security impact.** Unrelated credentials (GitHub, Figma, AgentRouter) sit in the production process's memory and `/proc/<pid>/environ` for its lifetime. Inert to the application (its config parser ignores unknown variables) but exposed to any future code-execution or environment-disclosure flaw in the process, and to any same-user process.
+**Proposed remediation — clean relaunch (designed, not executed).**
+1. Record the pre-change state (pm2 describe, env-name inventory, state-file hashes — the Stage A hashes serve).
+2. In a maintenance window, delete the PM2 process and start it from a stripped environment: `env -i HOME=/home/ubuntu PATH=/usr/local/bin:/usr/bin:/bin pm2 start ecosystem.config.cjs --only clavis-agent`, so the process receives only: the ecosystem env (3 variables), the `agent/.env` file variables (loaded by PM2's env_file and by the app), PM2's own runtime variables, and the minimal system set.
+3. **Exclusion list (observed foreign variables, from the Stage A capture):** `GITHUB_TOKEN`, `FIGMA_TOKEN`, `AGENTROUTER_API_KEY`, `AGENT_ROUTER_TOKEN`, the `CODEX_*` family (9 variables incl. SESSION_ID, PERMISSION_PROFILE), and interactive-shell residue (`GH_PAGER`, `GIT_PAGER`, `PAGER`, `LESSOPEN`/`LESSCLOSE`, `LS_COLORS`, `OLDPWD`, `DEBUGINFOD_URLS`, `HYPERFRAMES_BROWSER_PATH`, `DBUS_SESSION_BUS_ADDRESS`, `COLORTERM`, `NO_COLOR`, `SHELL`). The capture listed the first 40 names alphabetically; the relaunch uses an **allowlist**, so anything not on it is excluded whether or not it was captured.
+4. Verify (below), then `pm2 save` so the clean definition is what resurrects.
+**Dependencies / operational risks.** A restart interrupts the scheduler; state files use atomic rename writes (verified in source), so a restart between cycles is safe, but a mid-cycle restart should be avoided — pick a quiet window using the poll intervals in config. PM2's saved dump currently embodies the *old* environment; until step 4, a resurrect would restore it.
+**Rollback.** `pm2 resurrect` from the pre-change dump, or relaunch by the previous method; the change is environment-only, no data or config files are altered.
+**Verification criteria.** Post-relaunch `/proc/<pid>/environ` names ⊆ allowlist; agent logs show a normal start with the testnet posture line; PM2 restarts = expected (the deliberate one); state-file hashes change only through normal agent cycles.
+**Separate approval required: YES** — service restart + process environment change.
+
+## F2 — Backup .env files (Low–Moderate)
+
+**Inventory (metadata + variable names only; values never read).**
+
+| File | Size | Mode | Contains (names) of concern |
+|---|---|---|---|
+| `agent/.env.backup.20261103T093300Z` | 1,782 B | 600 | NEAR_PRIVATE_KEY, SETTLEMENT_PRIVATE_KEY, SETTLEMENT_ACCOUNT_ID, INTENTS_API_KEY, RESEND_API_KEY, TELEGRAM_BOT_TOKEN |
+| `agent/.env.backup.20261105T025552Z` | 2,364 B | 600 (mtime 2026-11-03 — filename date and mtime differ; copied with preserved timestamps) | Same family + ALLOW_FULL_ACCESS_AGENT |
+| `agent/.env` (live, 2026-11-12) | 2,117 B | 600 | No NEAR_PRIVATE_KEY / SETTLEMENT_* — live key material is in the credentials file |
+
+**Potentially affected credentials.** (a) The NEAR account key behind NEAR_PRIVATE_KEY — the only item that is a bearer credential in itself; if it is a full-access key for the agent account it can manage the account regardless of this codebase's guards. (b) SETTLEMENT_PRIVATE_KEY — the current code refuses to start with it set and funds now move from the payroll contract, so its *operational* value is likely historical; it remains a key to something until rotated or the account is confirmed drained/closed. (c) INTENTS_API_KEY, RESEND_API_KEY, TELEGRAM_BOT_TOKEN appear in both backups and the live file — for these the backups add no exposure beyond the live file itself; rotation is governed by the live file's hygiene, not the backups.
+**Rotation requirements.** Only (a) genuinely warrants a rotation decision, and only the user can judge whether that key is full-access (checking on-chain key permissions for the agent account is a read-only chain query the user can authorise separately; this plan does not perform it). If rotated: create the new restricted FunctionCall key set first (the agent requires contract-scoped request_payment keys), update the credentials file, restart in a window, then delete the old key on-chain.
+**Proposed safe removal.** After the rotation decision: record hashes (already in evidence for the live file; capture for the backups at removal time), remove with `shred -u` (single-disk VPS; shred is best-effort on copy-on-write filesystems — note honestly that secure erasure on btrfs/CoW is not guaranteed, which is precisely why rotation, not deletion, is the real control for (a)), and keep the *names-and-hashes* record in evidence.
+**Root cause.** Manual config iteration in November left dated backups beside the live file. **Impact:** standing key material outside the live config's lifecycle. **Dependencies/risks:** none operational (files are inert); the risk is procedural — deleting before deciding rotation for (a). **Rollback:** none after shredding (by design); the mitigation is deciding rotation first. **Verification:** files absent; agent unaffected (it never reads them); evidence record complete. **Separate approval required: YES** (deletion + any rotation).
+
+## F3 — Bearer-key custody (Observation; custody practice Moderate priority)
+
+**Current state (verified).** `NOTIFICATION_API_KEY` is referenced only in `agent/src/config.ts` (and the stale `dist/` build) — never in the frontend; the only VITE_ variable is the API URL (URLs are public by design). Storage: `agent/.env`, mode 600, loaded into the process env; compared in constant time at the API gate. Access boundary: readable by the `ubuntu` account and root; presented by legitimate callers over the nginx vhost path.
+**Custody documentation (proposed standard).** Owner: the user. Storage: server-side env only; never in a VITE_ variable, a repository, or a client bundle. Presenters: *to be enumerated by the user before any rotation* — the frontend's default path is a relative `/api/notifications`, which suggests a proxy or same-origin caller also presents the key; rotation without that inventory would break the legitimate caller.
+**Rotation procedure (designed).** The code compares against a single key — there is no dual-key overlap window — so rotation is: generate a new key, update `agent/.env`, restart the agent (window per F1), update every presenter, verify. Expect a brief interval where old presenters fail with 401; schedule accordingly.
+**Incident response.** On suspected compromise: rotate immediately (above), then review `agent.log`/`agent-error.log` for the payroll-action window (the API's own processed-authorisation store makes replay attempts visible as 409s), and treat any payroll-plan file whose hash differs from expectation as suspect (Stage A hashes are the baseline).
+**Root cause of the gap:** the key's strength is fine; what was missing is a written custody/rotation story. **Impact:** an unrotated, single, internet-facing gate key accumulates exposure time. **Dependencies/risks:** presenter inventory (above). **Rollback:** restore the prior key value in .env + restart (keep the old value in the user's own vault until rotation verifies). **Verification:** old key returns 401, new key succeeds for a legitimate caller, agent healthy. **Separate approval required: YES** (touches production config + restart).
+
+## F4 — Dedicated service account (Contextual)
+
+**Assessment.** Running as `ubuntu` gives the agent the account's full reach. A dedicated user (e.g. `clavis`) is the correct long-term posture, and the dependencies are now mapped:
+- *Filesystem:* /opt/clavis tree (ubuntu-owned), /var/log/clavis (ubuntu-owned) — chown to the service user; the git working tree is also the deployment, so deploys (git pull, npm install) must run as that user or via a group-writable arrangement.
+- *PM2:* PM2 is per-user — the service user gets its own PM2 daemon and home; the user's `pm2` commands as ubuntu will no longer see the agent (operational habit change; document it).
+- *Runtime:* node/tsx are system-wide (`/usr/bin/node`) — no dependency. Egress (NEAR RPC, solver relay, Resend, Telegram) is user-agnostic.
+- *SSH/operations:* the user administers via ubuntu + sudo; day-to-day agent operations would become `sudo -u clavis pm2 …`. No inbound SSH to the agent exists.
+- *Interdependencies:* the notifications vhost and other node1 services are unaffected (different processes); nothing else reads the agent's files except the user.
+**Proposed migration (designed).** Create the user → stop agent → chown tree + logs → initialise PM2 under the service user from the ecosystem file (combined with F1's clean relaunch — same window, one restart) → verify → remove the ubuntu PM2 entry. **Risks:** the highest-friction item in this plan (deploy workflow changes; a mistake in ownership breaks credential-file permission checks — the loader *requires* owner-only modes, which survive chown). **Rollback:** chown back + relaunch under ubuntu (previous PM2 definition). **Verification:** process runs as the service user; agent healthy; a read attempt of another project's file as the service user fails. **Separate approval required: YES** — and recommended to be scheduled deliberately, not bundled silently into F1.
+
+## F5 — Dead DRY_RUN_INTENTS configuration (Low)
+
+**Trace (complete).** References: live `agent/.env`, both November backups, `.env.example`. Code references in `agent/src`: **zero** (grep-verified in Stage A; the zod schema does not define it, and unknown variables are silently ignored). The variable is a vestige of an earlier design.
+**Actual structural safeguards (what really enforces the posture):** testnet pinned by literal type + RPC allowlist + contract suffix; startup refusal of FullAccess keys, SETTLEMENT_* variables and ALLOW_FULL_ACCESS_AGENT; on-chain restricted-key self-check; `IntentClient.submit()` unconditionally throws; preflight rejects split/cross-chain settlement; credentials are contract-scoped FunctionCall keys limited to `request_payment`.
+**Proposed remediation.** Remove `DRY_RUN_INTENTS` from the live .env and `.env.example` (and from the backups as part of F2's removal), and add a startup warning for unrecognised env variables (small code change) so the next dead variable announces itself. Also remove the stale `agent/dist/` build tree (mtime 2026-11-06; the live process runs `src/` via tsx) to end operator ambiguity about what executes. **Root cause:** a design change (settlement moved on-chain) left its flag behind. **Impact:** operator misreading of the safety posture — the next operator may trust or fear the wrong control. **Dependencies/risks:** none (nothing reads the variable; dist is unreferenced by the running process — verify the ecosystem script path once more at implementation time). **Rollback:** restore the variable (a no-op) / rebuild dist. **Verification:** agent starts clean post-change; grep confirms no references; the warning fires on a deliberately planted unknown variable in a test env. **Separate approval required: YES** (production config + a code change).
+
+## F6 — Log permissions and retention (Low)
+
+**Current state.** `/var/log/clavis/agent.log` (~30 MB) and `agent-error.log` (~17.7 MB) are mode 644, ubuntu-owned; the PM2 stdout log is also 644. **No logrotate configuration exists for these files** (no entry in /etc/logrotate.d) — retention is unbounded and unmanaged; growth is slow but indefinite on an 87%-full disk.
+**Required operational access.** Writer: the agent process. Reader: the user (operations/debugging). No other legitimate reader exists.
+**Proposed remediation.** Mode 640 (owner ubuntu, or the F4 service user if migrated), plus a logrotate entry: weekly or size-based (e.g. 10 MB), rotate 8, compress, `copytruncate` avoided in favour of PM2's signal handling — simplest safe variant: `pm2 flush`-style management is *not* recommended for the main logs; use logrotate with `su` and a postrotate `pm2 reloadLogs`-equivalent for this app only. Sequence it with F1's window to avoid an extra restart (logrotate alone needs no restart if configured with copytruncate; state the trade-off: copytruncate can lose lines under write bursts — acceptable for this service's log volume, and it avoids touching the process at all).
+**Root cause:** logs were pointed at /var/log by the ecosystem file without a retention/permissions policy. **Impact:** operational data readable by any local account; slow disk growth. **Dependencies/risks:** logrotate runs as root — configuration must use `su ubuntu ubuntu` (or the service user) to avoid root-owned rotated files breaking the writer. **Rollback:** restore 644 / remove the logrotate entry. **Verification:** rotated file appears on schedule with correct ownership; agent keeps writing; a non-owner local read fails. **Separate approval required: YES** (permission + system configuration change).
+
+## Priority order
+
+1. **F1** clean relaunch (highest value-to-effort; also the natural window for F3's rotation and F4's migration if the user wants them combined — each still separately approved).
+2. **F2** rotation decision for the NEAR account key, then backup removal.
+3. **F3** presenter inventory + custody note (no change until rotation is scheduled).
+4. **F5** dead-config removal (rides F1's window; the code-warning change is its own small approval).
+5. **F6** log permissions + logrotate (independent, low risk).
+6. **F4** service-account migration (deliberate project, not an incident fix).
