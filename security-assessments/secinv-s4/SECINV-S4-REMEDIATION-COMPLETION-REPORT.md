@@ -39,3 +39,9 @@ A dedicated system user `clavis` (uid 984, no password, no SSH keys) now owns `/
 - F3 rotation awaits the coordinated Vercel action (§1); the bearer key itself remains a single shared secret — the dual-key code change is recommended but unimplemented.
 - F4's git/deploy workflow now requires the service account (documented above); a future deployment pipeline should be adjusted accordingly.
 - F6's first real rotation will occur under logrotate's schedule (the policy is verified by debug run; the 30 MB log already exceeds maxsize, so the next logrotate pass will rotate it).
+
+## Addendum — 2026-12-06 (final closure directive)
+
+- **F3 status updated:** after this report was published, the Vercel connection became available and the rotation was begun via the connector (each action passing the platform approval flow): the `CLAVIS_AGENT_API_KEY` value in clavis-frontend was updated and a production redeployment (`dpl_FVHoTK35…`) went live. The agent-side change is staged and proceeds on the user's confirmation, per `SECINV-S4-F3-ROTATION-REPORT.md`, which holds the full state, completion steps, recovery procedure and verification steps. Until then the integration is latently mismatched (no presenter call, and therefore no failure, has occurred since the redeployment).
+- **S5:** the Clavis lifecycle's S5 evaluation package is published as `SECINV-S5-PROPOSAL.md` Part A — evidence complete, judgement reserved to the owner under the methodology's independence rule. Part B proposes a fresh-target (TeleGlance) engagement for a second, independent demonstration; it requires separate authorisation.
+- **Operational verification (2026-12-06):** Clavis online as `clavis`; restricted-key posture verified; F1/F2/F4/F5/F6 spot-re-verified closed (env names 55 with zero foreign credentials, backups absent, zero DRY_RUN_INTENTS references, logs 640, logrotate present); Artex containers remain stopped; no unrelated service was modified.
