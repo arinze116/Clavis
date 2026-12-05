@@ -1,0 +1,13 @@
+shredded: .env.backup.20261103T093300Z
+shredded: .env.backup.20261105T025552Z
+=== post-removal absence ===
+absent: .env.backup.20261103T093300Z
+absent: .env.backup.20261105T025552Z
+0
+=== active .env integrity ===
+c5153ae3973e1b120d5d7f882e9f3d030944e79734e9b0b91340024ef5282dca  .env
+=== agent health ===
+│ 7  │ clavis-agent                  │ default     │ 0.3.0   │ fork    │ 2963101  │ 13m    │ 0    │ online    │ 0%       │ 112.5mb  │ ubuntu   │ disabled │
+"event":"payroll.plan_missing"
+"event":"scheduler.cycle_complete"
+(git clean if empty)

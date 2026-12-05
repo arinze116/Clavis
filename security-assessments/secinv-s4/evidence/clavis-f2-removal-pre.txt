@@ -1,0 +1,20 @@
+=== backup-pattern count (must be exactly 2) ===
+2
+.env.backup.20261103T093300Z
+.env.backup.20261105T025552Z
+=== metadata ===
+.env.backup.20261103T093300Z | owner=ubuntu:ubuntu | mode=600 | size=1782 | mtime=2026-11-03 10:33:00.157748444 +0100
+.env.backup.20261105T025552Z | owner=ubuntu:ubuntu | mode=600 | size=2364 | mtime=2026-11-03 10:33:00.194641703 +0100
+=== hashes ===
+a00f0dcd7c82755426adfa416eaa00be1a1a5e2b1c97e8b332310ff9b6fc5ec2  .env.backup.20261103T093300Z
+236192693ce6980c5560308fd53dde34166021cc7c864a3a0d7f41be475701d7  .env.backup.20261105T025552Z
+=== active .env ===
+c5153ae3973e1b120d5d7f882e9f3d030944e79734e9b0b91340024ef5282dca  .env
+=== git tracking status of backups ===
+agent/.env.backup.20261103T093300Z
+agent/.env.backup.20261105T025552Z
+=== references to the backups in config/code (names only) ===
+(none if empty)
+=== open handles on the backups ===
+(none if empty)
+│ 7  │ clavis-agent                  │ default     │ 0.3.0   │ fork    │ 2963101  │ 12m    │ 0    │ online    │ 0%       │ 112.5mb  │ ubuntu   │ disabled │
