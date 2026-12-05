@@ -1,0 +1,36 @@
+=== state hashes (hash-only) ===
+afea4ccae3e6874d0dff60c70814ad93632dd1fab11c90e999171d0576a4bac3  config/agent-credentials.local.json
+231541058755f1ddad0483057daa88075e8cc70cd5f4c35a44d060184310c5ab  config/payroll.local.json
+37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570  config/payrolls/.pending-payroll-operations.json
+e45d5a1a1b7c9e5c8219cba0f0a6dbefd7aa2fcc87ea7c36821061ee7a6b71ae  config/payrolls/clavis.testnet.json
+836c91d7df96df5d97537d3ebfb2fef535de8b304b84c0dcdfcfab56883f0e17  data/contracts/clavis.testnet.json
+ca49581b957492defe2c41e5bed9cb2a2dc833eae3d8cc8b0d7c945c68664556  data/contracts/notification-events.json
+6e565d187b804fbaae92b64c9a05f0f86f5cdebda886df7b312f77e1986a4f79  data/intents.json
+a87c6f04ccbf0690c580cbefa198bc22eff2fb49cb817bcb0765221d75c136d6  data/notification-preferences.json
+c5153ae3973e1b120d5d7f882e9f3d030944e79734e9b0b91340024ef5282dca  .env
+=== pm2 restarts ===
+│ status             │ online                                      │
+│ restarts           │ 0                                           │
+│ uptime             │ 2D                                          │
+│ unstable restarts  │ 0                                           │
+=== H7 count-only log scans (counts of matching lines, no content) ===
+-- /var/log/clavis/agent.log
+ed25519: = 0
+BEGIN [A-Z ]*PRIVATE KEY = 0
+PRIVATE_KEY = 10
+sessionToken = 0
+Bearer [A-Za-z0-9._-]{12} = 0
+[0-9]{9,10}:[A-Za-z0-9_-]{35} = 0
+api_key|apiKey = 0
+password = 0
+secret = 0
+-- /var/log/clavis/agent-error.log
+ed25519: = 0
+BEGIN [A-Z ]*PRIVATE KEY = 0
+PRIVATE_KEY = 10
+sessionToken = 0
+Bearer [A-Za-z0-9._-]{12} = 0
+[0-9]{9,10}:[A-Za-z0-9_-]{35} = 0
+api_key|apiKey = 0
+password = 0
+secret = 0

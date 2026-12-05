@@ -1,0 +1,3 @@
+total deps: {'prod': 163, 'dev': 619, 'optional': 135, 'peer': 35, 'peerOptional': 0, 'total': 784}
+vulns by severity: {'info': 0, 'low': 11, 'moderate': 1, 'high': 0, 'critical': 0, 'total': 12}
+moderate terser direct: False via: ['Terser: Input sourcemap sourcesContent leaks, revealing input source code'] fix: True

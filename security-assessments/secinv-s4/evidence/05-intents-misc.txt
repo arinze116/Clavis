@@ -1,0 +1,60 @@
+=== intents dry-run ===
+=== intents sign/submit ===
+50:  readonly #relay: ReturnType<typeof createSolverRelayClient>;
+53:    this.#relay = createSolverRelayClient({
+81:  async submit(_envelope: IntentEnvelope): Promise<IntentSubmission> {
+88:    const result = await this.#relay.getStatus({ intentHash: reference });
+=== logger redaction ===
+33:export function maskHash(value: string): string {
+34:  return value.length > 12 ? `${value.slice(0, 6)}…${value.slice(-6)}` : "redacted";
+=== simulate-attack reachability ===
+package.json:10:    "simulate-attack": "tsx src/simulate-attack.ts",
+import { AgentCredentialProvider } from "./agent-credentials.js";
+import { config } from "./config.js";
+import { errorMessage, logger } from "./logger.js";
+import { NearClient } from "./near.js";
+
+const UNAPPROVED_RECIPIENT = "f".repeat(64);
+
+async function simulateAttack(): Promise<void> {
+  const contractId = process.env.CONTRACT_ID?.trim() || "clavis.testnet";
+  const credentials = await AgentCredentialProvider.load({
+    ...(config.agentCredentialsPath
+      ? { credentialPath: config.agentCredentialsPath }
+      : {}),
+    ...(config.nearAccountId && config.nearPrivateKey && config.legacyAgentContractId
+      ? {
+          legacyCredential: {
+            accountId: config.nearAccountId,
+            privateKey: config.nearPrivateKey,
+          },
+          legacyContractId: config.legacyAgentContractId,
+=== ecosystem ===
+module.exports = {
+  apps: [
+    {
+      name: "clavis-agent",
+      script: "agent/src/index.ts",
+      interpreter: "node",
+      interpreter_args: "--import tsx",
+      cwd: "/opt/clavis",
+      env_file: "agent/.env",
+      env: {
+        NODE_ENV: "production",
+        DOTENV_CONFIG_PATH: "/opt/clavis/agent/.env",
+        DOTENV_CONFIG_OVERRIDE: "true",
+      },
+      restart_delay: 5000,
+      max_restarts: 10,
+      min_uptime: "10s",
+      max_memory_restart: "300M",
+      autorestart: true,
+      watch: false,
+      log_file: "/var/log/clavis/agent.log",
+      error_file: "/var/log/clavis/agent-error.log",
+      time: true,
+    },
+  ],
+};
+=== telegram poller link flow ===
+120:        "This Clavis connection link is invalid or expired. Create a new one from the web app.",

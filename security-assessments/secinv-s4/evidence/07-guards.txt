@@ -1,0 +1,56 @@
+=== trigger/anomaly guards ===
+src/trigger.ts:46:  ownerAccountId?: string;
+src/trigger.ts:126:        const reason = result.reason ?? "Policy rejected the request";
+src/trigger.ts:133:        logger.warn("payment.rejected", {
+src/trigger.ts:148:              ...(options.ownerAccountId
+src/trigger.ts:149:                ? { ownerAccountId: options.ownerAccountId }
+src/trigger.ts:161:        throw new Error("The contract approved a payment without confirming settlement");
+src/trigger.ts:195:            ...(options.ownerAccountId
+src/trigger.ts:196:              ? { ownerAccountId: options.ownerAccountId }
+src/trigger.ts:213:        ...(options.ownerAccountId ? { ownerAccountId: options.ownerAccountId } : {}),
+src/trigger.ts:230:    ...(options.ownerAccountId ? { ownerAccountId: options.ownerAccountId } : {}),
+src/trigger.ts:242:  ownerAccountId?: string;
+src/trigger.ts:364:    ownerAccountId?: string;
+src/trigger.ts:380:    ...(options.ownerAccountId ? { ownerAccountId: options.ownerAccountId } : {}),
+src/anomaly.ts:15:  anomalies: Anomaly[];
+src/anomaly.ts:23:  const anomalies: Anomaly[] = [];
+src/anomaly.ts:31:    anomalies.push({
+=== scheduler execution path ===
+src/scheduler.ts:3:import type { AgentCredentialProvider } from "./agent-credentials.js";
+src/scheduler.ts:12:import { loadBusinessPayroll, loadPayrollCatalog } from "./payroll.js";
+src/scheduler.ts:27:  readonly #credentials: AgentCredentialProvider;
+src/scheduler.ts:39:    credentials: AgentCredentialProvider;
+src/scheduler.ts:47:    this.#credentials = options.credentials;
+src/scheduler.ts:73:      loadPayrollCatalog(this.#config.payrollConfigPath),
+src/scheduler.ts:99:      payrollDirectory: this.#config.payrollDirectory,
+src/scheduler.ts:103:      logger.warn("payroll.plan_missing", { contractId });
+src/scheduler.ts:124:      payroll: business,
+src/scheduler.ts:158:      claimDecisionNotification: (paymentId) =>
+src/scheduler.ts:159:        this.#notificationEvents.claimDecision(contractId, paymentId),
+src/scheduler.ts:160:      completeDecisionNotification: (paymentId, delivered) =>
+src/scheduler.ts:161:        this.#notificationEvents.completeDecision(contractId, paymentId, delivered),
+src/scheduler.ts:193:    const credential = this.#credentials.resolve(contractId);
+=== near.ts key use ===
+1:import { keyStores, KeyPair, Near, providers, type Account } from "near-api-js";
+57:  accessKey: AccessKeyResult,
+60:  if (accessKey.permission === "FullAccess") {
+62:      "Refusing to start with a Full Access agent key; create a Function Call key restricted to request_payment",
+66:  const permission = accessKey.permission.FunctionCall;
+70:    permission.method_names[0] !== "request_payment"
+72:    throw new Error(`Agent key must only call request_payment on ${contractId}`);
+133:          signal: AbortSignal.timeout(20_000),
+197:  readonly #keyPair: KeyPair;
+207:    this.#keyPair = KeyPair.fromString(
+242:    const accessKey = await this.#rpc.rpc<AccessKeyResult>({
+249:    assertRestrictedAgentAccessKey(accessKey, this.#options.contractId);
+=== event monitor validation ===
+3:import type { NotificationEventStore } from "./notification-event-store.js";
+16:  readonly #factory: FactoryClient;
+22:  readonly #events: NotificationEventStore;
+26:    factory: FactoryClient;
+32:    events: NotificationEventStore;
+34:    this.#factory = options.factory;
+40:    this.#events = options.events;
+48:    await this.#events.load();
+52:      logger.error("notification_events.baseline_failed", { error: errorMessage(error) });
+63:        logger.error("notification_events.cycle_failed", { error: errorMessage(error) });
