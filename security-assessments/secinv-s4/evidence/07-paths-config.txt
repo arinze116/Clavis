@@ -1,0 +1,31 @@
+=== path-valued config (live agent/.env) ===
+PAYROLL_CONFIG_PATH=./config/payroll.local.json
+PAYROLL_DIRECTORY=./config/payrolls
+AGENT_DATA_DIRECTORY=./data/contracts
+INTENT_STATE_PATH=./data/intents.json
+REPORT_DIRECTORY=./reports
+NOTIFICATION_PREFERENCES_PATH=./data/notification-preferences.json
+AGENT_CREDENTIALS_PATH=./config/agent-credentials.local.json
+=== dotenv path actually loaded by the process ===
+DOTENV_CONFIG_PATH=/opt/clavis/agent/.env
+=== path defaults in config.ts ===
+11:const agentRoot = path.resolve(currentDirectory, "..");
+56:  PAYROLL_CONFIG_PATH: z.string().default("./config/payroll.local.json"),
+57:  PAYROLL_DIRECTORY: z.string().default("./config/payrolls"),
+58:  AGENT_DATA_DIRECTORY: z.string().default("./data/contracts"),
+59:  INTENT_STATE_PATH: z.string().default("./data/intents.json"),
+60:  REPORT_DIRECTORY: z.string().default("./reports"),
+97:    .map((issue) => `${issue.path.join(".")}: ${issue.message}`)
+145:  return path.isAbsolute(value) ? value : path.resolve(agentRoot, value);
+153:    ? resolveAgentPath(parsed.data.AGENT_CREDENTIALS_PATH)
+160:  payrollConfigPath: resolveAgentPath(parsed.data.PAYROLL_CONFIG_PATH),
+161:  payrollDirectory: resolveAgentPath(parsed.data.PAYROLL_DIRECTORY),
+162:  dataDirectory: resolveAgentPath(parsed.data.AGENT_DATA_DIRECTORY),
+163:  intentStatePath: resolveAgentPath(parsed.data.INTENT_STATE_PATH),
+164:  reportDirectory: resolveAgentPath(parsed.data.REPORT_DIRECTORY),
+179:  notificationPreferencesPath: resolveAgentPath(parsed.data.NOTIFICATION_PREFERENCES_PATH),
+=== other store paths in src ===
+agent/src/config.ts:59:  INTENT_STATE_PATH: z.string().default("./data/intents.json"),
+agent/src/config.ts:80:  NOTIFICATION_PREFERENCES_PATH: z
+agent/src/config.ts:163:  intentStatePath: resolveAgentPath(parsed.data.INTENT_STATE_PATH),
+agent/src/config.ts:179:  notificationPreferencesPath: resolveAgentPath(parsed.data.NOTIFICATION_PREFERENCES_PATH),

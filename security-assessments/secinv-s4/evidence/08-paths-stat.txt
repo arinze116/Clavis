@@ -1,0 +1,38 @@
+=== event store persistence ===
+1:import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
+24:  constructor(statePath: string) {
+25:    this.#path = statePath;
+30:      const source = await readFile(this.#path, "utf8");
+131:      const temporaryPath = `${this.#path}.tmp`;
+132:      await writeFile(temporaryPath, `${JSON.stringify(this.#state, null, 2)}\n`, {
+src/state.ts:1:import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
+src/state.ts:31:      const source = await readFile(this.#path, "utf8");
+src/state.ts:144:    await writeFile(temporaryPath, `${JSON.stringify(this.#state, null, 2)}\n`, {
+src/intent-store.ts:1:import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
+src/intent-store.ts:22:  constructor(filePath: string) {
+src/intent-store.ts:23:    this.#path = filePath;
+src/intent-store.ts:32:      const source = await readFile(this.#path, "utf8");
+src/intent-store.ts:130:    await writeFile(temporaryPath, `${JSON.stringify(this.#file, null, 2)}\n`, {
+=== stat resolved paths ===
+config/payroll.local.json | owner=ubuntu:ubuntu | mode=600 | size=1173 | type=regular file
+config/payrolls | owner=ubuntu:ubuntu | mode=775 | size=4096 | type=directory
+data/contracts | owner=ubuntu:ubuntu | mode=775 | size=4096 | type=directory
+data/intents.json | owner=ubuntu:ubuntu | mode=600 | size=1712 | type=regular file
+reports | owner=ubuntu:ubuntu | mode=775 | size=4096 | type=directory
+data/notification-preferences.json | owner=ubuntu:ubuntu | mode=600 | size=1917 | type=regular file
+config/agent-credentials.local.json | owner=ubuntu:ubuntu | mode=600 | size=258 | type=regular file
+.env | owner=ubuntu:ubuntu | mode=600 | size=2117 | type=regular file
+=== directory entries (names+modes+sizes) ===
+-- config/payrolls:
+-rw------- 3 .pending-payroll-operations.json
+-rw------- 1147 clavis.testnet.json
+-- data/contracts:
+-rw------- 3648 clavis.testnet.json
+-rw------- 1379 clavis.testnet.json.before-recovery
+-rw------- 844 notification-events.json
+-- reports:
+drwxrwxr-x 4096 clavis.testnet
+=== logs ===
+/var/log/clavis/agent.log | owner=ubuntu:ubuntu | mode=644 | size=30265992
+/var/log/clavis/agent-error.log | owner=ubuntu:ubuntu | mode=644 | size=17684893
+/home/ubuntu/.pm2/logs/clavis-agent-out.log | owner=ubuntu:ubuntu | mode=644 | size=12699883
