@@ -48,3 +48,12 @@ Under the user's 2026-12-06 directive, the agent-side change proceeds **after th
 ## 6. Exact Vercel-side instructions (for any future rotation done at the console)
 
 Vercel dashboard → project **clavis-frontend** → Settings → Environment Variables → `CLAVIS_AGENT_API_KEY` → Edit → replace the value → ensure **Production** and **Preview** remain selected → Save → then redeploy the latest production deployment (Deployments → ⋯ → Redeploy) so running functions pick up the value. Coordinate the agent-side .env update and restart to land within minutes after the redeployment goes live, in that order.
+
+## 7. Completion record — 2026-12-06 (owner-confirmed)
+
+The owner confirmed completion. Executed and verified:
+
+- `NOTIFICATION_API_KEY` updated in `/opt/clavis/agent/.env` from the staged key file (server-side; value never displayed). Agent restarted as `clavis` from `/opt/clavis` (PID 3136217); startup verified: `agent.started` (testnet), `agent.contract_connected` (`keyMode: restricted`); first post-restart scheduler cycle completed 00:46:08 WAT.
+- **Gate verification (localhost, values read from files on-box only):** new key + empty-body POST → **HTTP 400 "Unsupported notification action"** (gate passed; rejection at action validation; nothing dispatched, no state change). Superseded key → **401**. Fabricated key → **401**.
+- **Custody cleanup:** the staging key file (node1), the workspace staging copy, and the pre-rotation .env snapshot were all shredded after verification. The key now exists only in its two designed locations: the Vercel environment variable and the agent .env. Rollback from this point is a fresh rotation.
+- **F3 is CLOSED.** The presenter (Vercel) and the verifier (agent) hold the same rotated key; end-to-end presenter verification will be confirmed by the absence of 401 `notification_api.request_failed` records on the next organic presenter call (the tunnel path the presenter uses terminates at the same localhost API verified above).
