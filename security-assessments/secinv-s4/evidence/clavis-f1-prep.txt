@@ -1,0 +1,49 @@
+snapshot saved
+=== pm2 processes (names/status only) ===
+│ id │ name                          │ namespace   │ version │ mode    │ pid      │ uptime │ ↺    │ status    │ cpu      │ mem      │ user     │ watching │
+│ 0  │ clavis-agent                  │ default     │ 0.3.0   │ fork    │ 2017     │ 2D     │ 0    │ online    │ 0%       │ 131.2mb  │ ubuntu   │ disabled │
+live pid: 
+>>>> In-memory PM2 is out-of-date, do:
+>>>> $ pm2 update
+In memory PM2 version: 7.1.2
+Local PM2 version: 7.1.1
+
+2017
+bash: line 1: /proc/$PID/environ: ambiguous redirect
+env names before: 0
+=== hashes (compare vs Stage A) ===
+8a95af19e939b5746c6e1d50c66cc680e72e0765f8cb0ab6dbb58dd18f449d53  /opt/clavis/ecosystem.config.cjs
+c5153ae3973e1b120d5d7f882e9f3d030944e79734e9b0b91340024ef5282dca  /opt/clavis/agent/.env
+(git clean if empty)
+=== env_file variable NAMES ===
+AGENT_CREDENTIALS_PATH AGENT_DATA_DIRECTORY CONTRACT_ID DRY_RUN_INTENTS FACTORY_CONTRACT_ID INTENTS_API_KEY INTENTS_CONTRACT_ID INTENT_RETRY_DELAY_MS INTENT_STATE_PATH NEAR_NETWORK NEAR_RPC_URL NOTIFICATION_ALLOWED_ORIGINS NOTIFICATION_API_ENABLED NOTIFICATION_API_HOST NOTIFICATION_API_KEY NOTIFICATION_API_PORT NOTIFICATION_EVENT_POLL_INTERVAL_MS NOTIFICATION_PREFERENCES_PATH NOTIFICATION_SESSION_TTL_MS OWNER_ID PAYROLL_CONFIG_PATH PAYROLL_DIRECTORY POLL_INTERVAL_MS REPORT_DIRECTORY RESEND_API_KEY RESEND_FROM_EMAIL RETRY_DELAY_MS RUN_ONCE SOLVER_RELAY_URL TELEGRAM_BOT_TOKEN TELEGRAM_BOT_USERNAME TELEGRAM_CHAT_ID VITE_EXPLORER_URL VITE_FACTORY_CONTRACT_ID VITE_NEARBLOCKS_API_URL VITE_NEAR_NETWORK VITE_NEAR_RPC_URL VITE_ROOT_CONTRACT_ID WORKER_ONE_ID WORKER_THREE_ID WORKER_TWO_ID 
+=== schema-defined names in config.ts ===
+AGENT_CREDENTIALS_PATH AGENT_DATA_DIRECTORY FACTORY_CONTRACT_ID INTENTS_API_KEY INTENT_RETRY_DELAY_MS INTENT_STATE_PATH LEGACY_AGENT_CONTRACT_ID NEAR_ACCOUNT_ID NEAR_NETWORK NEAR_PRIVATE_KEY NEAR_RPC_URL NOTIFICATION_ALLOWED_ORIGINS NOTIFICATION_API_ENABLED NOTIFICATION_API_HOST NOTIFICATION_API_KEY NOTIFICATION_API_PORT NOTIFICATION_EVENT_POLL_INTERVAL_MS NOTIFICATION_PREFERENCES_PATH NOTIFICATION_SESSION_TTL_MS PAYROLL_CONFIG_PATH PAYROLL_DIRECTORY POLL_INTERVAL_MS REPORT_DIRECTORY RESEND_API_KEY RESEND_FROM_EMAIL RETRY_DELAY_MS RUN_ONCE SOLVER_RELAY_URL TELEGRAM_BOT_TOKEN TELEGRAM_BOT_USERNAME TELEGRAM_CHAT_ID 
+pid=2017
+100
+=== NEAR/schema-relevant names present in live process env? ===
+=== schema definitions (names + modifiers only) ===
+37:  NEAR_ACCOUNT_ID: z.string().min(2).optional(),
+38:  NEAR_PRIVATE_KEY: z.string().regex(/^(ed25519|secp256k1):/).optional(),
+39:  LEGACY_AGENT_CONTRACT_ID: z.string().min(2).optional(),
+110:  parsed.data.NEAR_ACCOUNT_ID,
+111:  parsed.data.NEAR_PRIVATE_KEY,
+112:  parsed.data.LEGACY_AGENT_CONTRACT_ID,
+116:    "NEAR_ACCOUNT_ID, NEAR_PRIVATE_KEY, and LEGACY_AGENT_CONTRACT_ID must be set together",
+149:  nearAccountId: parsed.data.NEAR_ACCOUNT_ID,
+100 /home/ubuntu/clavis-f1-snapshot-2026-12-05/env-names-before.txt
+env: ‘./agent/node_modules/.bin/tsx’: No such file or directory
+node /opt/clavis/agent/src/index.ts                                                         
+/opt/clavis/node_modules/.bin/tsx
+/opt/clavis/agent/node_modules
+acorn
+autoprefixer
+baseline-browser-mapping
+browserslist
+cssesc
+node /opt/clavis/agent/src/index.ts
+
+
+
+/opt/clavis/node_modules/.bin/tsx
+CONFIG_LOAD_OK

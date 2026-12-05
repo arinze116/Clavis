@@ -1,0 +1,18 @@
+host metrics | cpu: 10.3% | ram usage: 38.8% | enp0s6: ⇓ 4kb/s ⇑ 2kb/s | disk: ⇓ 0mb/s ⇑ 152kb/s / 86.77%
+└────┴───────────────────────────────┴─────────────┴─────────┴─────────┴──────────┴────────┴──────┴───────────┴──────────┴──────────┴──────────┴──────────┘
+host metrics | cpu: 10.3% | ram usage: 38.8% | enp0s6: ⇓ 4kb/s ⇑ 2kb/s | disk: ⇓ 0mb/s ⇑ 152kb/s / 86.77%
+[PM2] Successfully saved in /home/ubuntu/.pm2/dump.pm2
+new pid: 2963101
+│ 7  │ clavis-agent                  │ default     │ 0.3.0   │ fork    │ 2963101  │ 20s    │ 0    │ online    │ 0%       │ 100.9mb  │ ubuntu   │ disabled │
+env names after: 54
+=== foreign-name check (must be empty) ===
+(end foreign check)
+=== startup log since marker ===
+2026-12-05T23:51:17: {"timestamp":"2026-12-05T22:51:17.763Z","level":"info","event":"scheduler.cycle_complete","contractId":"clavis.testnet","recipients":5}
+2026-12-05T23:51:29: {"timestamp":"2026-12-05T22:51:29.618Z","level":"info","event":"notification_api.started","host":"127.0.0.1","port":8787}
+2026-12-05T23:51:29: {"timestamp":"2026-12-05T22:51:29.618Z","level":"info","event":"telegram_link_poller.started"}
+2026-12-05T23:51:29: {"timestamp":"2026-12-05T22:51:29.619Z","level":"info","event":"agent.started","network":"testnet","factoryContractId":"factory.clavis.testnet","pollIntervalMs":60000,"notificationEventPollIntervalMs":10000,"notificationApiEnabled":true}
+2026-12-05T23:51:29: {"timestamp":"2026-12-05T22:51:29.667Z","level":"warn","event":"payroll.plan_missing","contractId":"e2e-20261103.clavis.testnet"}
+2026-12-05T23:51:29: {"timestamp":"2026-12-05T22:51:29.668Z","level":"warn","event":"payroll.plan_missing","contractId":"clavis.clavis.testnet"}
+2026-12-05T23:51:29: {"timestamp":"2026-12-05T22:51:29.668Z","level":"warn","event":"payroll.plan_missing","contractId":"clavis-v02-e2e-20261110.clavis.testnet"}
+2026-12-05T23:51:29: {"timestamp":"2026-12-05T22:51:29.878Z","level":"info","event":"agent.contract_connected","contractId":"clavis.testnet","contractVersion":"0.3.0","keyMode":"restricted"}

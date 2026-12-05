@@ -1,0 +1,18 @@
+=== removed names (before - after) ===
+AGENTROUTER_API_KEY AGENT_ROUTER_TOKEN CODEX_APPLY_PATCH_PRESERVE_LINE_ENDINGS CODEX_CI CODEX_PERMISSION_PROFILE CODEX_SESSION_ID CODEX_THREAD_ID CODEX_TOOL_CALL_ID CODEX_VERSION COLORTERM DBUS_SESSION_BUS_ADDRESS DEBUGINFOD_URLS FIGMA_TOKEN GH_PAGER GITHUB_TOKEN GIT_PAGER HYPERFRAMES_BROWSER_PATH LC_ALL LC_CTYPE LESSCLOSE LESSOPEN LOGNAME LS_COLORS NO_COLOR OLDPWD PAGER SHELL SHLVL SSH_CLIENT SSH_CONNECTION SSH_TTY TELEGRAM_BOT_TOKEN TELEGRAM_CHAT_ID TERM USER XDG_DATA_DIRS XDG_RUNTIME_DIR XDG_SESSION_CLASS XDG_SESSION_ID XDG_SESSION_TYPE _ error_file exit_code log_file node_version script version 
+=== added names (after - before) ===
+instances 
+=== after list ===
+DOTENV_CONFIG_OVERRIDE DOTENV_CONFIG_PATH HOME LANG NODE_APP_INSTANCE NODE_CHANNEL_FD NODE_CHANNEL_SERIALIZATION_MODE NODE_ENV PATH PM2_HOME PM2_JSON_PROCESSING PM2_USAGE PWD automation autorestart autostart clavis-agent created_at cwd env_file exec_interpreter exec_mode instance_var instances kill_retry_time km_link log_date_format max_memory_restart max_restarts merge_logs min_uptime name namespace pm_cwd pm_err_log_path pm_exec_path pm_id pm_log_path pm_out_log_path pm_pid_path pm_uptime pmx restart_delay restart_time status time treekill unique_id unstable_restarts username vizion vizion_running watch windowsHide 
+=== forbidden-name check (must be empty) ===
+(end)
+=== config hashes unchanged? ===
+8a95af19e939b5746c6e1d50c66cc680e72e0765f8cb0ab6dbb58dd18f449d53  /opt/clavis/ecosystem.config.cjs
+c5153ae3973e1b120d5d7f882e9f3d030944e79734e9b0b91340024ef5282dca  /opt/clavis/agent/.env
+(git clean if empty)
+=== fresh scheduler activity + error log ===
+"event":"payroll.plan_missing"
+"event":"payroll.plan_missing"
+"event":"scheduler.cycle_complete"
+2026-12-05T23:52:30: {"timestamp":"2026-12-05T22:52:30.040Z","level":"warn","event":"payroll.plan_missing","contractId":"clavis.clavis.testnet"}
+2026-12-05T23:52:30: {"timestamp":"2026-12-05T22:52:30.041Z","level":"warn","event":"payroll.plan_missing","contractId":"clavis-v02-e2e-20261110.clavis.testnet"}
