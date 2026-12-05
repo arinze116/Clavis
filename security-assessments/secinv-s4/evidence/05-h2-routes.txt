@@ -1,0 +1,32 @@
+  908 agent/src/notification-api.ts
+  170 agent/src/notification-auth.ts
+ 1078 total
+=== dispatch conditions ===
+315:      if (request.method === "GET" && request.url === "/health") {
+318:      if (request.method !== "POST" || request.url !== "/v1/notifications") {
+=== handler effects: writes/sends in api ===
+21:} from "./payroll-plan-store.js";
+168:  sessionToken: z.string().min(32).max(128),
+176:  sessionToken: z.string().min(32).max(128),
+194:  sessionToken: string | null;
+195:  sessionExpiresAt: string | null;
+235:  readonly #sessionTtlMs: number;
+255:    sessionTtlMs: number;
+266:    this.#sessionTtlMs = options.sessionTtlMs;
+316:        return sendJson(response, 200, { ok: true });
+362:      sendJson(response, 200, result);
+369:      sendJson(response, status, {
+379:      const challenge = await this.#store.createEmailChallenge(
+385:        await this.#notifications.sendEmailVerification({
+391:        await this.#store.cancelEmailChallenge(challenge.challengeId);
+405:    const preference = await this.#store.confirmEmailChallenge(
+420:      const pairing = await this.#store.createTelegramPairing(
+438:    const status = this.#store.getTelegramPairingStatus(
+453:    await this.#store.cancelTelegramPairing(
+464:      const preference = await this.#store.clearChannel(
+477:      const preference = this.#store.get(accountId);
+511:      const session = await this.#store.issueSession(accountId, this.#sessionTtlMs);
+515:        sessionToken: session.token,
+516:        sessionExpiresAt: session.expiresAt,
+526:      const preference = this.#store.get(accountId);
+537:      const session = await this.#store.issueSession(accountId, this.#sessionTtlMs);

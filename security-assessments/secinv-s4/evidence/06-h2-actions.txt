@@ -1,0 +1,155 @@
+        }),
+      )
+      .max(20),
+  }),
+  authorization: authorizationSchema,
+});
+
+const upsertPayrollRecipientSchema = z.object({
+  action: z.literal("upsert_payroll_recipient"),
+  payload: z.object({
+    contractId: payrollContractIdSchema,
+    recipient: payrollRecipientSchema,
+    expectedPolicy: expectedRecipientPolicySchema,
+  }),
+  authorization: authorizationSchema,
+});
+
+const removePayrollRecipientSchema = z.object({
+  action: z.literal("remove_payroll_recipient"),
+  payload: z.object({
+    contractId: payrollContractIdSchema,
+    recipientHash: z.string().regex(/^[a-f0-9]{64}$/),
+  }),
+  authorization: authorizationSchema,
+});
+
+const reconcilePayrollOperationSchema = z.object({
+  action: z.literal("reconcile_payroll_operation"),
+  sessionToken: z.string().min(32).max(128),
+  payload: z.object({
+    operationId: z.string().uuid(),
+  }),
+});
+
+const transactionEventSchema = z.object({
+  action: z.literal("transaction_event"),
+  sessionToken: z.string().min(32).max(128),
+  payload: z.object({
+    transactionHash: z.string().trim().min(20).max(100),
+    receiverId: z
+      .string()
+      .regex(notificationPreferenceValidation.accountIdPattern)
+      .optional(),
+  }),
+});
+
+interface SignedRequest {
+  action: z.infer<typeof signedActionSchema>;
+  payload: unknown;
+  authorization: z.infer<typeof authorizationSchema>;
+}
+
+interface PreferenceResponse {
+  preference: NotificationPreference;
+  sessionToken: string | null;
+  sessionExpiresAt: string | null;
+}
+
+export interface TransactionResult {
+  status: { Failure?: unknown; SuccessValue?: string; SuccessReceiptId?: string };
+  transaction: {
+    hash: string;
+    signer_id: string;
+    receiver_id: string;
+    actions: Array<{
+      FunctionCall?: {
+        method_name: string;
+        args: string;
+      };
+    }>;
+  };
+}
+
+export interface TransactionSummary {
+  label: string;
+  methodNames: string[];
+  details: string[];
+  succeeded: boolean;
+}
+
+class HttpError extends Error {
+  readonly status: number;
+
+  constructor(status: number, message: string) {
+    super(message);
+    this.status = status;
+  }
+}
+
+export class NotificationApiServer {
+  readonly #host: string;
+  readonly #port: number;
+  readonly #apiKey: string;
+  readonly #factoryContractId: string;
+  readonly #allowedOrigins: ReadonlySet<string>;
+  readonly #sessionTtlMs: number;
+=== action dispatch ===
+331:      if (action === "begin_email_link") {
+333:      } else if (action === "confirm_email_link") {
+335:      } else if (action === "begin_telegram_link") {
+337:      } else if (action === "telegram_link_status") {
+339:      } else if (action === "cancel_telegram_link") {
+341:      } else if (action === "unlink_notification_channel") {
+343:      } else if (action === "sync_payroll_plan") {
+345:      } else if (action === "upsert_payroll_recipient") {
+349:      } else if (action === "remove_payroll_recipient") {
+353:      } else if (action === "reconcile_payroll_operation") {
+357:      } else if (action === "transaction_event") {
+820:  return operation.action === "remove"
+=== auth gate placement ===
+      if (request.method !== "POST" || request.url !== "/v1/notifications") {
+        throw new HttpError(404, "Not found");
+      }
+      if (!secureEqual(bearerToken(request), this.#apiKey)) {
+        throw new HttpError(401, "Unauthorized");
+      }
+
+      const value = JSON.parse(await readBody(request)) as unknown;
+      const action =
+        typeof value === "object" && value !== null && "action" in value
+          ? (value as { action?: unknown }).action
+          : undefined;
+      let result: unknown;
+      if (action === "begin_email_link") {
+        result = await this.beginEmailLink(beginEmailLinkSchema.parse(value));
+      } else if (action === "confirm_email_link") {
+        result = await this.confirmEmailLink(confirmEmailLinkSchema.parse(value));
+      } else if (action === "begin_telegram_link") {
+        result = await this.beginTelegramLink(beginTelegramLinkSchema.parse(value));
+      } else if (action === "telegram_link_status") {
+        result = await this.telegramLinkStatus(telegramLinkStatusSchema.parse(value));
+      } else if (action === "cancel_telegram_link") {
+        result = await this.cancelTelegramLink(cancelTelegramLinkSchema.parse(value));
+      } else if (action === "unlink_notification_channel") {
+        result = await this.unlinkChannel(unlinkChannelSchema.parse(value));
+      } else if (action === "sync_payroll_plan") {
+        result = await this.syncPayrollPlan(syncPayrollPlanSchema.parse(value));
+      } else if (action === "upsert_payroll_recipient") {
+        result = await this.upsertPayrollRecipient(
+          upsertPayrollRecipientSchema.parse(value),
+        );
+      } else if (action === "remove_payroll_recipient") {
+        result = await this.removePayrollRecipient(
+          removePayrollRecipientSchema.parse(value),
+        );
+      } else if (action === "reconcile_payroll_operation") {
+        result = await this.reconcilePayrollOperation(
+          reconcilePayrollOperationSchema.parse(value),
+        );
+      } else if (action === "transaction_event") {
+        result = await this.transactionEvent(transactionEventSchema.parse(value));
+      } else {
+        throw new HttpError(400, "Unsupported notification action");
+      }
+      sendJson(response, 200, result);
