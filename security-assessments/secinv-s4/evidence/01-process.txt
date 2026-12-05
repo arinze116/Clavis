@@ -1,0 +1,71 @@
+>>>> In-memory PM2 is out-of-date, do:
+>>>> $ pm2 update
+In memory PM2 version: 7.1.2
+Local PM2 version: 7.1.1
+ Describing process with id 0 - name clavis-agent 
+┌────────────────────┬─────────────────────────────────────────────┬─────┐
+│ status             │ online                                      │
+│ name               │ clavis-agent                                │
+│ namespace          │ default                                     │
+│ version            │ 0.3.0                                       │
+│ restarts           │ 0                                           │
+│ max memory restart │ 314572800                                   │
+│ uptime             │ 2D                                          │
+│ entire log path    │ /var/log/clavis/agent.log                   │
+│ script path        │ /opt/clavis/agent/src/index.ts              │
+│ script args        │ N/A                                         │
+│ error log path     │ /var/log/clavis/agent-error.log             │
+│ out log path       │ /home/ubuntu/.pm2/logs/clavis-agent-out.log │
+│ pid path           │ /home/ubuntu/.pm2/pids/clavis-agent-0.pid   │
+│ interpreter        │ node                                        │
+│ interpreter args   │ --import                                    │ tsx │
+│ script id          │ 0                                           │
+│ exec cwd           │ /opt/clavis                                 │
+│ exec mode          │ fork_mode                                   │
+│ node.js version    │ 22.23.4                                     │
+│ node env           │ production                                  │
+│ watch & reload     │ ✘                                           │
+│ unstable restarts  │ 0                                           │
+│ created at         │ 2026-11-21T11:46:24.961Z                    │
+└────────────────────┴─────────────────────────────────────────────┴─────┘
+ Actions available 
+┌────────────────────────┐
+│ km:heapdump            │
+│ km:cpu:profiling:start │
+│ km:cpu:profiling:stop  │
+│ km:heap:sampling:start │
+│ km:heap:sampling:stop  │
+└────────────────────────┘
+ Trigger via: pm2 trigger clavis-agent <action_name>
+ Code metrics value 
+PID=2017
+    PID    PPID USER         ELAPSED CMD
+   2017    1945 ubuntu    2-06:34:39 node /opt/clavis/agent/src/index.ts
+cwd: /opt/clavis
+exe: /usr/bin/node
+=== listening sockets (all, to attribute) ===
+LISTEN 0      511                              127.0.0.1:4100       0.0.0.0:*    users:(("node /home/ubun",pid=2032,fd=26))
+LISTEN 0      200                              127.0.0.1:5432       0.0.0.0:*                                              
+LISTEN 0      4096                         127.0.0.53%lo:53         0.0.0.0:*                                              
+LISTEN 0      4096                               0.0.0.0:4369       0.0.0.0:*                                              
+LISTEN 0      4096                             127.0.0.1:55432      0.0.0.0:*                                              
+LISTEN 0      4096                             127.0.0.1:8081       0.0.0.0:*                                              
+LISTEN 0      2048                             127.0.0.1:8010       0.0.0.0:*                                              
+LISTEN 0      4096                               0.0.0.0:2323       0.0.0.0:*                                              
+LISTEN 0      4096               100.69.69.64%tailscale0:10000      0.0.0.0:*                                              
+LISTEN 0      128                                0.0.0.0:43917      0.0.0.0:*                                              
+LISTEN 0      4096                             127.0.0.1:8890       0.0.0.0:*                                              
+LISTEN 0      511                              127.0.0.1:8797       0.0.0.0:*    users:(("node /home/ubun",pid=2101,fd=26))
+LISTEN 0      4096                             127.0.0.1:8796       0.0.0.0:*                                              
+LISTEN 0      511                              127.0.0.1:8798       0.0.0.0:*    users:(("node /home/ubun",pid=2151,fd=23))
+LISTEN 0      511                              127.0.0.1:8787       0.0.0.0:*    users:(("node /opt/clavi",pid=2017,fd=24))
+LISTEN 0      511                              127.0.0.1:8788       0.0.0.0:*                                              
+LISTEN 0      4096                             127.0.0.1:631        0.0.0.0:*                                              
+LISTEN 0      4096               100.69.69.64%tailscale0:443        0.0.0.0:*                                              
+LISTEN 0      4096               100.69.69.64%tailscale0:8443       0.0.0.0:*                                              
+LISTEN 0      4096                          100.69.69.64:9001       0.0.0.0:*                                              
+LISTEN 0      2                             100.69.69.64:3389       0.0.0.0:*                                              
+LISTEN 0      4096                            127.0.0.54:53         0.0.0.0:*                                              
+LISTEN 0      4096                               0.0.0.0:22         0.0.0.0:*                                              
+LISTEN 0      511                                0.0.0.0:80         0.0.0.0:*                                              
+LISTEN 0      4096               100.69.69.64%tailscale0:60649      0.0.0.0:*                                              

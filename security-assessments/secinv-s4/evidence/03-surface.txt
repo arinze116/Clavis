@@ -1,0 +1,69 @@
+=== non-secret config values (live agent/.env) ===
+NEAR_NETWORK=testnet
+DRY_RUN_INTENTS=true
+AGENT_DATA_DIRECTORY=./data/contracts
+RUN_ONCE=false
+NOTIFICATION_API_ENABLED=true
+NOTIFICATION_API_HOST=127.0.0.1
+NOTIFICATION_API_PORT=8787
+AGENT_CREDENTIALS_PATH=./config/agent-credentials.local.json
+=== versions ===
+package.json:  "version": "0.3.0",
+agent/package.json:  "version": "0.3.0",
+0
+=== agent src tree ===
+agent/src/telegram-link-poller.ts
+agent/src/notifications/index.test.ts
+agent/src/notifications/email.ts
+agent/src/notifications/telegram.ts
+agent/src/notifications/index.ts
+agent/src/notification-auth.test.ts
+agent/src/config.ts
+agent/src/ecosystem-config.test.ts
+agent/src/notification-preferences.ts
+agent/src/anomaly.test.ts
+agent/src/simulate-attack.ts
+agent/src/notification-api.test.ts
+agent/src/notification-event-store.ts
+agent/src/notification-event-store.test.ts
+agent/src/near.test.ts
+agent/src/notification-preferences.test.ts
+agent/src/logger.ts
+agent/src/reporter.ts
+agent/src/intents.test.ts
+agent/src/payroll.ts
+agent/src/intent-store.ts
+agent/src/intents.ts
+agent/src/notification-auth.ts
+agent/src/anomaly.ts
+agent/src/payroll-plan-store.ts
+agent/src/contract-event-monitor.ts
+agent/src/telegram-link-poller.test.ts
+agent/src/agent-credentials.ts
+agent/src/contract-event-monitor.test.ts
+agent/src/payroll-plan-store.test.ts
+agent/src/scheduler.ts
+agent/src/agent-credentials.test.ts
+agent/src/trigger.test.ts
+agent/src/near.ts
+agent/src/config.test.ts
+agent/src/state.ts
+agent/src/index.ts
+agent/src/notification-api.ts
+agent/src/trigger.ts
+agent/src/types.ts
+=== routes in notification/api code ===
+=== nginx notifications vhost ===
+    server_name notifications.145-241-165-116.sslip.io;
+
+    client_max_body_size 32k;
+
+    location = /health {
+        proxy_pass http://127.0.0.1:8787/health;
+        proxy_set_header Host $host;
+    }
+
+    location = /v1/notifications {
+        limit_req zone=clavis_notifications burst=500 nodelay;
+        proxy_pass http://127.0.0.1:8787/v1/notifications;
+        proxy_http_version 1.1;

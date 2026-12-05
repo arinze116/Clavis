@@ -1,0 +1,286 @@
+
+>>>> In-memory PM2 is out-of-date, do:
+>>>> $ pm2 update
+In memory PM2 version: 7.1.2
+Local PM2 version: 7.1.1
+
+ Describing process with id 0 - name clavis-agent 
+┌────────────────────┬─────────────────────────────────────────────┬─────┐
+│ status             │ online                                      │
+│ name               │ clavis-agent                                │
+│ namespace          │ default                                     │
+│ version            │ 0.3.0                                       │
+│ restarts           │ 0                                           │
+│ max memory restart │ 314572800                                   │
+│ uptime             │ 2D                                          │
+│ entire log path    │ /var/log/clavis/agent.log                   │
+│ script path        │ /opt/clavis/agent/src/index.ts              │
+│ script args        │ N/A                                         │
+│ error log path     │ /var/log/clavis/agent-error.log             │
+│ out log path       │ /home/ubuntu/.pm2/logs/clavis-agent-out.log │
+│ pid path           │ /home/ubuntu/.pm2/pids/clavis-agent-0.pid   │
+│ interpreter        │ node                                        │
+│ interpreter args   │ --import                                    │ tsx │
+│ script id          │ 0                                           │
+│ exec cwd           │ /opt/clavis                                 │
+│ exec mode          │ fork_mode                                   │
+│ node.js version    │ 22.23.4                                     │
+│ node env           │ production                                  │
+=== /opt/clavis layout ===
+total 540
+drwxr-xr-x  14 ubuntu ubuntu   4096 Nov 12 17:32 .
+drwxr-xr-x   9 root   root     4096 Dec  3 00:58 ..
+-rw-------   1 ubuntu ubuntu   3672 Nov 12 17:16 .env.example
+drwxr-xr-x   8 ubuntu ubuntu   4096 Nov 19 22:07 .git
+-rw-r--r--   1 ubuntu ubuntu    209 Nov  3 05:10 .gitattributes
+drwxr-xr-x   3 ubuntu ubuntu   4096 Nov  3 05:10 .github
+-rw-rw-r--   1 ubuntu ubuntu    739 Nov  7 17:08 .gitignore
+-rw-------   1 ubuntu ubuntu   2710 Nov 12 16:50 DEMO.md
+-rw-------   1 ubuntu ubuntu   2266 Nov 12 16:50 HACKATHON.md
+-rw-r--r--   1 ubuntu ubuntu   1063 Nov  3 05:10 LICENSE
+-rw-------   1 ubuntu ubuntu   8519 Nov 12 16:50 README.md
+-rw-------   1 ubuntu ubuntu   3134 Nov 12 16:50 SECURITY.md
+-rw-------   1 ubuntu ubuntu   4709 Nov 12 16:50 SUBMISSION.md
+-rw-------   1 ubuntu ubuntu   2074 Nov 12 17:32 TASKS.md
+drwxr-xr-x   8 ubuntu ubuntu   4096 Nov 12 16:29 agent
+drwxrwxr-x   2 ubuntu ubuntu   4096 Nov  9 18:48 api
+drwxr-xr-x   4 ubuntu ubuntu   4096 Nov 12 16:29 contract
+drwxr-xr-x   4 ubuntu ubuntu   4096 Nov 12 16:29 demo
+drwxr-xr-x   6 ubuntu ubuntu   4096 Nov 12 17:16 docs
+-rw-rw-r--   1 ubuntu ubuntu    656 Nov  6 14:12 ecosystem.config.cjs
+-rw-rw-r--   1 ubuntu ubuntu    804 Nov  6 14:12 ecosystem.config.js
+drwxr-xr-x   6 ubuntu ubuntu   4096 Nov 12 17:16 frontend
+drwxrwxr-x 439 ubuntu ubuntu  20480 Nov 12 18:04 node_modules
+-rw-------   1 ubuntu ubuntu 387023 Nov 12 16:29 package-lock.json
+=== git ===
+a0fd852 Merge pull request #28 from arinze116/docs/v03-runtime-pointer-20261112
+5f0ee86 docs: keep runtime evidence current
+27a6ee1 Merge pull request #27 from arinze116/release/v03-final-evidence-20261112
+https://github.com/arinze116/Clavis.git
+=== env var NAMES only (process) ===
+AGENTROUTER_API_KEY
+AGENT_ROUTER_TOKEN
+CODEX_APPLY_PATCH_PRESERVE_LINE_ENDINGS
+CODEX_CI
+CODEX_PERMISSION_PROFILE
+CODEX_SESSION_ID
+CODEX_THREAD_ID
+CODEX_TOOL_CALL_ID
+CODEX_VERSION
+COLORTERM
+DBUS_SESSION_BUS_ADDRESS
+DEBUGINFOD_URLS
+DOTENV_CONFIG_OVERRIDE
+DOTENV_CONFIG_PATH
+FIGMA_TOKEN
+GH_PAGER
+GITHUB_TOKEN
+GIT_PAGER
+HOME
+HYPERFRAMES_BROWSER_PATH
+LANG
+LC_ALL
+LC_CTYPE
+LESSCLOSE
+LESSOPEN
+LOGNAME
+LS_COLORS
+NODE_APP_INSTANCE
+NODE_CHANNEL_FD
+NODE_CHANNEL_SERIALIZATION_MODE
+NODE_ENV
+NO_COLOR
+OLDPWD
+PAGER
+PATH
+PM2_HOME
+PM2_JSON_PROCESSING
+PM2_USAGE
+PWD
+SHELL
+=== env files ===
+/opt/clavis/agent/.env.backup.20261103T093300Z perms=600 vars:
+AGENT_DATA_DIRECTORY
+ALLOW_FULL_ACCESS_AGENT
+CONTRACT_ID
+DRY_RUN_INTENTS
+FACTORY_CONTRACT_ID
+INTENTS_API_KEY
+INTENTS_CONTRACT_ID
+INTENT_RETRY_DELAY_MS
+INTENT_STATE_PATH
+NEAR_ACCOUNT_ID
+NEAR_NETWORK
+NEAR_PRIVATE_KEY
+NEAR_RPC_URL
+OWNER_ID
+PAYROLL_CONFIG_PATH
+PAYROLL_DIRECTORY
+POLL_INTERVAL_MS
+REPORT_DIRECTORY
+RESEND_API_KEY
+RESEND_FROM_EMAIL
+RETRY_DELAY_MS
+RUN_ONCE
+SETTLEMENT_ACCOUNT_ID
+SETTLEMENT_PRIVATE_KEY
+SOLVER_RELAY_URL
+TELEGRAM_BOT_TOKEN
+TELEGRAM_CHAT_ID
+VITE_EXPLORER_URL
+VITE_FACTORY_CONTRACT_ID
+VITE_NEARBLOCKS_API_URL
+VITE_NEAR_NETWORK
+VITE_NEAR_RPC_URL
+VITE_ROOT_CONTRACT_ID
+WORKER_ONE_ID
+WORKER_THREE_ID
+WORKER_TWO_ID
+/opt/clavis/agent/.env perms=600 vars:
+AGENT_CREDENTIALS_PATH
+AGENT_DATA_DIRECTORY
+CONTRACT_ID
+DRY_RUN_INTENTS
+FACTORY_CONTRACT_ID
+INTENTS_API_KEY
+INTENTS_CONTRACT_ID
+INTENT_RETRY_DELAY_MS
+INTENT_STATE_PATH
+NEAR_NETWORK
+NEAR_RPC_URL
+NOTIFICATION_ALLOWED_ORIGINS
+NOTIFICATION_API_ENABLED
+NOTIFICATION_API_HOST
+NOTIFICATION_API_KEY
+NOTIFICATION_API_PORT
+NOTIFICATION_EVENT_POLL_INTERVAL_MS
+NOTIFICATION_PREFERENCES_PATH
+NOTIFICATION_SESSION_TTL_MS
+OWNER_ID
+PAYROLL_CONFIG_PATH
+PAYROLL_DIRECTORY
+POLL_INTERVAL_MS
+REPORT_DIRECTORY
+RESEND_API_KEY
+RESEND_FROM_EMAIL
+RETRY_DELAY_MS
+RUN_ONCE
+SOLVER_RELAY_URL
+TELEGRAM_BOT_TOKEN
+TELEGRAM_BOT_USERNAME
+TELEGRAM_CHAT_ID
+VITE_EXPLORER_URL
+VITE_FACTORY_CONTRACT_ID
+VITE_NEARBLOCKS_API_URL
+VITE_NEAR_NETWORK
+VITE_NEAR_RPC_URL
+VITE_ROOT_CONTRACT_ID
+WORKER_ONE_ID
+WORKER_THREE_ID
+WORKER_TWO_ID
+/opt/clavis/agent/.env.backup.20261105T025552Z perms=600 vars:
+AGENT_DATA_DIRECTORY
+ALLOW_FULL_ACCESS_AGENT
+CONTRACT_ID
+DRY_RUN_INTENTS
+FACTORY_CONTRACT_ID
+INTENTS_API_KEY
+INTENTS_CONTRACT_ID
+INTENT_RETRY_DELAY_MS
+INTENT_STATE_PATH
+NEAR_ACCOUNT_ID
+NEAR_NETWORK
+NEAR_PRIVATE_KEY
+NEAR_RPC_URL
+NOTIFICATION_ALLOWED_ORIGINS
+NOTIFICATION_API_ENABLED
+NOTIFICATION_API_HOST
+NOTIFICATION_API_KEY
+NOTIFICATION_API_PORT
+NOTIFICATION_PREFERENCES_PATH
+NOTIFICATION_SESSION_TTL_MS
+OWNER_ID
+PAYROLL_CONFIG_PATH
+PAYROLL_DIRECTORY
+POLL_INTERVAL_MS
+REPORT_DIRECTORY
+RESEND_API_KEY
+RESEND_FROM_EMAIL
+RETRY_DELAY_MS
+RUN_ONCE
+SETTLEMENT_ACCOUNT_ID
+SETTLEMENT_PRIVATE_KEY
+SOLVER_RELAY_URL
+TELEGRAM_BOT_TOKEN
+TELEGRAM_BOT_USERNAME
+TELEGRAM_CHAT_ID
+VITE_EXPLORER_URL
+VITE_FACTORY_CONTRACT_ID
+VITE_NEARBLOCKS_API_URL
+VITE_NEAR_NETWORK
+VITE_NEAR_RPC_URL
+VITE_ROOT_CONTRACT_ID
+WORKER_ONE_ID
+WORKER_THREE_ID
+WORKER_TWO_ID
+/opt/clavis/.env.example perms=600 vars:
+AGENT_CREDENTIALS_PATH
+AGENT_DATA_DIRECTORY
+CLAVIS_AGENT_API_KEY
+CLAVIS_AGENT_API_URL
+CLAVIS_AGENT_SSH_HOST
+CLAVIS_AGENT_SSH_HOST_KEY_SHA256
+CLAVIS_AGENT_SSH_PORT
+CLAVIS_AGENT_SSH_PRIVATE_KEY
+CLAVIS_AGENT_SSH_USER
+CLAVIS_AI_ALLOWED_ORIGINS
+CLAVIS_AI_ALLOW_ORIGINLESS_REQUESTS
+CLAVIS_AI_RATE_LIMIT_PER_MINUTE
+CLAVIS_BNB_TESTNET_RPC_URL
+CLAVIS_ETHEREUM_SEPOLIA_RPC_URL
+CLAVIS_NEAR_TESTNET_RPC_URL
+CONTRACT_ID
+FACTORY_CONTRACT_ID
+INTENTS_API_KEY
+INTENT_RETRY_DELAY_MS
+INTENT_STATE_PATH
+LEGACY_AGENT_CONTRACT_ID
+NEAR_ACCOUNT_ID
+NEAR_AI_API_KEY
+NEAR_AI_DISCOVER_MODELS
+NEAR_AI_MODELS
+NEAR_AI_MODEL_TIMEOUT_MS
+NEAR_NETWORK
+NEAR_PRIVATE_KEY
+NEAR_RPC_URL
+NOTIFICATION_ALLOWED_ORIGINS
+NOTIFICATION_API_ENABLED
+NOTIFICATION_API_HOST
+NOTIFICATION_API_KEY
+NOTIFICATION_API_PORT
+NOTIFICATION_EVENT_POLL_INTERVAL_MS
+NOTIFICATION_PREFERENCES_PATH
+NOTIFICATION_SESSION_TTL_MS
+OWNER_ID
+PAYROLL_CONFIG_PATH
+PAYROLL_DIRECTORY
+POLL_INTERVAL_MS
+REPORT_DIRECTORY
+RESEND_API_KEY
+RESEND_FROM_EMAIL
+RETRY_DELAY_MS
+RUN_ONCE
+SOLVER_RELAY_URL
+TELEGRAM_BOT_TOKEN
+TELEGRAM_BOT_USERNAME
+TELEGRAM_CHAT_ID
+VITE_EXPLORER_URL
+VITE_FACTORY_CONTRACT_ID
+VITE_NEARBLOCKS_API_URL
+VITE_NEAR_NETWORK
+VITE_NEAR_RPC_URL
+VITE_NOTIFICATION_API_URL
+VITE_ROOT_CONTRACT_ID
+WORKER_ONE_ID
+WORKER_THREE_ID
+WORKER_TWO_ID

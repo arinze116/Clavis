@@ -1,0 +1,70 @@
+=== config values (loose) ===
+NEAR_NETWORK=testnet
+DRY_RUN_INTENTS=true
+VITE_NEAR_NETWORK=testnet
+NOTIFICATION_API_ENABLED=true
+NOTIFICATION_API_HOST=127.0.0.1
+NOTIFICATION_API_PORT=8787
+=== api framework/routes ===
+2:import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
+278:    const server = createServer((request, response) => {
+315:      if (request.method === "GET" && request.url === "/health") {
+=== auth ===
+63:    ? "Clavis private payroll authorization"
+64:    : "Clavis notification authorization";
+78:  authorization: NotificationAuthorization,
+80:  const nonce = Buffer.from(authorization.nonce, "base64");
+85:    message: authorization.message,
+87:    recipient: authorization.recipient,
+88:    callbackUrl: authorization.callbackUrl,
+91:  const signature = Buffer.from(authorization.signature, "base64");
+94:    return utils.PublicKey.fromString(authorization.publicKey).verify(digest, signature);
+101:  authorization: NotificationAuthorization;
+109:  const { authorization } = options;
+111:  const issuedAt = Date.parse(authorization.issuedAt);
+=== credentials loading ===
+1:import { readFile, stat } from "node:fs/promises";
+126:    value = JSON.parse(await readFile(filePath, "utf8")) as unknown;
+136:      .map((issue) => `${issue.path.join(".")}: ${issue.message}`)
+160:    throw new Error(`Agent credential path is not a file: ${filePath}`);
+162:  if ((fileStats.mode & 0o077) !== 0) {
+=== ssh/mcp/telegram in src ===
+agent/src/notifications/telegram.ts:14:    message: string,
+agent/src/notifications/telegram.ts:28:          text: message,
+agent/src/telegram-link-poller.ts:11:  message?: {
+agent/src/telegram-link-poller.ts:78:            allowed_updates: ["message"],
+agent/src/telegram-link-poller.ts:104:    const message = update.message;
+agent/src/telegram-link-poller.ts:105:    if (!message || message.chat.type !== "private") return;
+=== rest of vhost ===
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_read_timeout 35s;
+    }
+}
+
+# configuration file /etc/nginx/sites-enabled/default:
+##
+# You should look at the following URL's in order to grasp a solid understanding
+# of Nginx configuration files in order to fully unleash the power of Nginx.
+=== log perms ===
+total 46828
+drwxr-xr-x  2 ubuntu ubuntu     4096 Nov  3 05:40 .
+drwxrwxr-x 23 root   syslog     4096 Dec  5 00:00 ..
+-rw-r--r--  1 ubuntu ubuntu 17677107 Dec  5 23:12 agent-error.log
+-rw-r--r--  1 ubuntu ubuntu 30253395 Dec  5 23:12 agent.log
+=== deps ===
+  "dependencies": {
+    "@fastnear/intents": "^2.5.0",
+    "borsh": "^1.0.0",
+    "dotenv": "^16.4.7",
+    "near-api-js": "6.5.1",
+    "resend": "^6.5.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3",
+    "vitest": "^5.0.5"
+  }
+}
